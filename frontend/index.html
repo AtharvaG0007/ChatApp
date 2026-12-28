@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>Atharva Chat</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <header class="sidebar-header">
+        <a class="brand" href="/" aria-label="Atharva Chat home">
+          <span class="brand-mark">a</span>
+          <span>Atharva<span class="brand-light">Chat</span></span>
+        </a>
+        <button class="icon-button mobile-close" id="closeSidebar" aria-label="Close conversations">×</button>
+        <button class="icon-button" id="newChatButton" title="New conversation" aria-label="New conversation">＋</button>
+      </header>
+
+      <div class="profile-strip">
+        <div class="avatar avatar-me" id="myAvatar">A</div>
+        <div class="profile-copy">
+          <strong id="profileName">You</strong>
+          <span><i class="online-dot"></i> Available</span>
+        </div>
+        <button class="icon-button small" id="editNameButton" title="Change your display name" aria-label="Change display name">✎</button>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search conversations" autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </div>
+
+      <div class="section-heading">
+        <span>MESSAGES</span>
+        <span class="section-count" id="chatCount">3</span>
+      </div>
+      <nav class="chat-list" id="chatList" aria-label="Conversations"></nav>
+      <footer class="sidebar-footer">
+        <span class="connection-indicator" id="connectionIndicator"></span>
+        <span id="connectionLabel">Not connected</span>
+        <span class="footer-version">BETA</span>
+      </footer>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="chat-header">
+        <button class="icon-button mobile-menu" id="openSidebar" aria-label="Open conversations">☰</button>
+        <div class="avatar header-avatar" id="activeAvatar">R</div>
+        <div class="chat-heading">
+          <h1 id="activeName">Room One</h1>
+          <p id="activeStatus">Choose a conversation to start</p>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="searchMessagesButton" title="Search messages" aria-label="Search messages">⌕</button>
+          <button class="icon-button" id="detailsButton" title="Conversation details" aria-label="Conversation details">ⓘ</button>
+        </div>
+      </header>
+
+      <div class="conversation-banner">
+        <span class="lock-symbol">✦</span>
+        <span>This is a demo conversation. Avoid sharing private information.</span>
+      </div>
+
+      <section class="messages" id="messages" aria-live="polite">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-art">
+            <div class="empty-bubble bubble-one"></div>
+            <div class="empty-bubble bubble-two"></div>
+            <span>✦</span>
+          </div>
+          <h2>Your conversations, in one place.</h2>
+          <p>Select a conversation and connect to start chatting in real time.</p>
+        </div>
+      </section>
+
+      <div class="typing-row" id="typingRow" hidden></div>
+
+      <form class="composer" id="messageForm">
+        <button type="button" class="icon-button composer-plus" id="attachButton" title="Attachments coming later" aria-label="Attachments">＋</button>
+        <label class="message-input-wrap">
+          <span class="sr-only">Write a message</span>
+          <input id="messageInput" type="text" placeholder="Write a message..." maxlength="4000" autocomplete="off" disabled>
+          <span class="input-hint">Enter to send</span>
+        </label>
+        <button class="send-button" id="sendButton" type="submit" disabled>
+          <span>Send</span><span class="send-arrow">➤</span>
+        </button>
+      </form>
+      <div class="composer-note">Messages are sent live to people connected to the same room.</div>
+    </section>
+
+    <aside class="details-panel" id="detailsPanel">
+      <div class="details-top">
+        <span>CONVERSATION</span>
+        <button class="icon-button small" id="closeDetails" aria-label="Close details">×</button>
+      </div>
+      <div class="details-avatar" id="detailsAvatar">R</div>
+      <h2 id="detailsName">Room One</h2>
+      <p class="details-subtitle">Shared chat room</p>
+      <div class="details-divider"></div>
+      <div class="details-info">
+        <span class="info-icon">⌁</span>
+        <div><strong>Room ID</strong><p id="roomIdLabel">room-one</p></div>
+      </div>
+      <div class="details-info">
+        <span class="info-icon">◎</span>
+        <div><strong>Connection</strong><p id="detailsConnection">Not connected</p></div>
+      </div>
+      <div class="details-warning">Anyone who joins the same room ID can see its messages. Private accounts and access controls are not implemented yet.</div>
+    </aside>
+  </main>
+
+  <dialog id="nameDialog" class="name-dialog">
+    <form method="dialog" id="nameForm">
+      <div class="dialog-mark">a</div>
+      <h2>What should we call you?</h2>
+      <p>Your display name appears beside messages you send.</p>
+      <input id="nameInput" maxlength="32" placeholder="Enter your name" required>
+      <button class="primary-button" value="save">Continue</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
