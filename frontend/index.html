@@ -56,6 +56,7 @@
         </div>
         <div class="header-actions">
           <button class="icon-button" id="searchMessagesButton" title="Search messages" aria-label="Search messages">⌕</button>
+          <button class="icon-button" id="shareRoomButton" title="Copy room invite link" aria-label="Copy room invite link">↗</button>
           <button class="icon-button" id="detailsButton" title="Conversation details" aria-label="Conversation details">ⓘ</button>
         </div>
       </header>
@@ -110,9 +111,20 @@
         <span class="info-icon">◎</span>
         <div><strong>Connection</strong><p id="detailsConnection">Not connected</p></div>
       </div>
-      <div class="details-warning">Anyone who joins the same room ID can see its messages. Private accounts and access controls are not implemented yet.</div>
+      <button class="primary-button details-share-button" id="copyInviteButton" type="button">Copy invite link</button>
+      <div class="details-warning">Demo rooms are accessible to anyone with the invite link. Do not share confidential information.</div>
     </aside>
   </main>
+
+  <dialog id="createRoomDialog" class="name-dialog">
+    <form method="dialog" id="createRoomForm">
+      <div class="dialog-mark">＋</div>
+      <h2>Create a conversation</h2>
+      <p>Give your room a name. Share its invite link so another person can join.</p>
+      <input id="roomNameInput" maxlength="40" placeholder="e.g. Weekend plans" required>
+      <button class="primary-button" value="create">Create room</button>
+    </form>
+  </dialog>
 
   <dialog id="nameDialog" class="name-dialog">
     <form method="dialog" id="nameForm">
