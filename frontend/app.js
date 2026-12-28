@@ -7,7 +7,7 @@ const conversations = [
 const params = new URLSearchParams(location.search);
 const requestedRoom = (params.get("room") || "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 48);
 if (requestedRoom && !conversations.some((room) => room.id === requestedRoom)) {
-  conversations.push({ id: requestedRoom, name: requestedRoom.replace(/-/g, " ").replace(/\\b\\w/g, (c) => c.toUpperCase()), initials: "C", preview: "You joined this room", time: "Now" });
+  conversations.push({ id: requestedRoom, name: requestedRoom.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()), initials: "C", preview: "You joined this room", time: "Now" });
 }
 
 const state = {
